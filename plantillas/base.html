@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}Autónomos UtilHoy | Calculadoras Fiscales y Cuota RETA
+      2027{% endblock %}
+    </title>
+    <meta
+      name="description"
+      content="{% block description %}Calculadoras gratuitas para autónomos en España 2027: cuánto facturar para tu sueldo neto, cuota RETA 31,60%, trimestre IVA/IRPF, tarifa hora y facturas.{% endblock %}"
+    />
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="{% block canonical %}{{ base_url }}/{% endblock %}"
+    />
+    <meta name="theme-color" content="#EEF3EE" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta
+      property="og:url"
+      content="{% block og_url %}{{ base_url }}/{% endblock %}"
+    />
+    <meta
+      property="og:title"
+      content="{% block og_title %}Autónomos UtilHoy 2027{% endblock %}"
+    />
+    <meta
+      property="og:description"
+      content="{% block og_desc %}Domina tus números como autónomo: cuota 2027, hucha fiscal, trimestre y facturación objetivo.{% endblock %}"
+    />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 4h40l8 8v40l-8 8H12l-8-8V12z' fill='%230B3B2E'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23C7F26B' stroke-width='6'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+
+    {% block schema %}{% endblock %}
+  </head>
+  <body>
+    <header class="atelier-header no-print">
+      <div class="header-shell">
+        <a href="/" class="brand">
+          <span class="brand-glyph" aria-hidden="true"></span>
+          <span class="brand-name">Autónomos<strong>Hoy</strong></span>
+        </a>
+
+        <nav class="nav-capsules" aria-label="Navegación principal">
+          <a href="/guia-empezar-autonomo/">Empezar (Guía)</a>
+          <a href="/planificador-diario-autonomo/">Planificador</a>
+          <a href="/cuanto-facturar-autonomo/">Facturación</a>
+          <a href="/cuota-autonomos-2027/">Cuota 2027</a>
+          <a href="/calculadora-factura-autonomo/">Factura</a>
+          <a href="https://utilhoy.com.es/" class="nav-ecosystem">UtilHoy ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">{% block content %}{% endblock %}</main>
+
+    <footer class="atelier-footer no-print">
+      <div class="footer-shell">
+        <p class="footer-disclaimer">
+          <strong>Aviso orientativo 2027:</strong> Estimaciones basadas en la
+          normativa estatal general (RETA 2027 al 31,60% con MEI 1%, Estimación
+          Directa Simplificada y tipos generales de IVA/IRPF). Cada comunidad
+          autónoma o epígrafe IAE puede tener particularidades; consulta con tu
+          asesoría fiscal antes de presentar modelos oficiales.
+        </p>
+        <div class="footer-bottom">
+          <span
+            >© {{ anio }} <a href="https://utilhoy.com.es/">UtilHoy</a> ·
+            Herramientas para autónomos en España</span
+          >
+          <nav class="footer-links" aria-label="Enlaces legales y ecosistema">
+            <a href="https://laboral.utilhoy.com.es/">Laboral</a> ·
+            <a href="https://luz.utilhoy.com.es/">LuzHoy</a> ·
+            <a href="https://utilhoy.com.es/aviso-legal/">Aviso Legal</a> ·
+            <a href="https://utilhoy.com.es/privacidad/">Privacidad</a> ·
+            <a href="https://utilhoy.com.es/cookies/">Cookies</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

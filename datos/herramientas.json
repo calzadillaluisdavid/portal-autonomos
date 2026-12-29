@@ -1,0 +1,170 @@
+[
+  {
+    "slug": "cuanto-facturar-autonomo",
+    "titulo_seo": "¿Cuánto tengo que facturar como autónomo para ganar X € netos? (2027)",
+    "meta_desc": "Calcula cuánto debes facturar al mes en 2027 para quedarte con un sueldo neto limpio según tu actividad: cuota RETA 31,60%, IRPF, IVA y hucha fiscal.",
+    "h1": "¿Cuánto tengo que facturar para ganar mi sueldo neto?",
+    "etiqueta": "Cálculo inverso · Objetivo neto → Facturación",
+    "subtitulo": "Indica cuánto dinero limpio quieres llevar a tu bolsillo cada mes y tus gastos fijos. Calculamos tu facturación mínima, tu tramo RETA 2027 y la hucha exacta para Hacienda.",
+    "tipo_herramienta": "inverso",
+    "importe_defecto": 2000,
+    "gastos_defecto": 300,
+    "actividad_defecto": "profesional",
+    "resumen_corto": "Parte del dinero limpio que quieres ganar al mes y descubre cuánto debes facturar y apartar para impuestos.",
+    "nota_fiscal": "El cálculo inverso tiene en cuenta el bucle real del autónomo en España: al subir tu facturación también puede subir tu tramo de cuota RETA 2027 (31,60%) y tu tipo progresivo de IRPF. Además, distingue automáticamente el tratamiento fiscal según seas profesional freelance (con retención en factura), actividad empresarial (Modelo 130), comercio minorista en Recargo de Equivalencia o actividad exenta de IVA.",
+    "faqs": [
+      {
+        "pregunta": "¿Por qué no basta con sumar un 20% o 30% al neto que quiero ganar?",
+        "respuesta": "Porque el IRPF en España es progresivo por tramos y la cuota de autónomos salta de escalón según tus rendimientos netos reales. Dos autónomos con el mismo neto deseado pueden necesitar facturaciones distintas según sus gastos deducibles, si tienen tarifa plana o si están en Recargo de Equivalencia."
+      },
+      {
+        "pregunta": "¿Qué es la 'Hucha Fiscal' que muestra la calculadora?",
+        "respuesta": "Es el dinero que entra en tu cuenta bancaria al cobrar facturas pero que en realidad pertenece a Hacienda (IVA recaudado menos IVA de tus gastos, más la parte de IRPF que aún no te han retenido tus clientes). Apartarlo cada mes en una cuenta separada evita ahogos en enero, abril, julio y octubre."
+      },
+      {
+        "pregunta": "¿Qué porcentaje de gastos de difícil justificación se aplica en 2027?",
+        "respuesta": "Para calcular tu tramo de Seguridad Social (RETA), se descuenta automáticamente un 7% sobre tus rendimientos netos (3% en autónomos societarios). En la Declaración de la Renta (Estimación Directa Simplificada), el gasto de difícil justificación es del 5% con un máximo anual de 2.000 €."
+      }
+    ]
+  },
+  {
+    "slug": "cuota-autonomos-2027",
+    "titulo_seo": "Calculadora de Cuota de Autónomos 2027 por Ingresos Reales (15 Tramos)",
+    "meta_desc": "Calcula tu cuota exacta de autónomos en 2027 con los 15 tramos actualizados (tipo 31,60% con MEI al 1%), Tarifa Plana 80 € + MEI y cuota de societarios.",
+    "h1": "Calculadora de Cuota de Autónomos 2027",
+    "etiqueta": "15 Tramos RETA 2027 · Tipo 31,60% (MEI 1%)",
+    "subtitulo": "Introduce tu facturación y gastos mensuales para saber en qué tramo real de cotización caes en 2027, tu cuota mínima mensual y si te conviene ajustar la base para evitar regularizaciones.",
+    "tipo_herramienta": "cuota",
+    "importe_defecto": 3000,
+    "gastos_defecto": 450,
+    "actividad_defecto": "empresarial",
+    "resumen_corto": "Ubica tu tramo exacto en la tabla oficial de 2027 (31,60%), simula Tarifa Plana y revisa la cuota de societarios.",
+    "nota_fiscal": "En 2027 el tipo total de cotización en el RETA sube al 31,60% al incrementarse el Mecanismo de Equidad Intergeneracional (MEI) al 1,00% (28,30% contingencias comunes + 1,30% profesionales + 0,90% cese de actividad + 0,10% formación + 1,00% MEI). Las cuotas mínimas oscilan entre 206,53 € y 609,28 €/mes; en autónomo societario la cuota mínima de referencia se sitúa en ~474,10 €/mes.",
+    "faqs": [
+      {
+        "pregunta": "¿Cómo calcula la Seguridad Social mi rendimiento neto para elegir tramo?",
+        "respuesta": "Suma tu beneficio neto anual (ingresos menos gastos deducibles, sin descontar la propia cuota de autónomos ya pagada), aplica una deducción automática del 7% (3% si eres autónomo societario) y divide el resultado entre 12 meses."
+      },
+      {
+        "pregunta": "¿Cuánto se paga realmente con la Tarifa Plana en 2027?",
+        "respuesta": "La cuota reducida estatal es de 80 €/mes, a la que se suma el Mecanismo de Equidad Intergeneracional (MEI del 1% sobre la base mínima general), dejando el recibo real en torno a 89,60 €/mes durante los primeros 12 meses. Podrás prorrogarla un segundo año si tus rendimientos netos no superan el SMI 2027 (18.004 €/año)."
+      },
+      {
+        "pregunta": "¿Cuántas veces al año puedo cambiar mi tramo de cuota?",
+        "respuesta": "Puedes modificar tu base de cotización hasta 6 veces al año a través del portal Import@ss de la Seguridad Social para adaptarla a subidas o bajadas de facturación y evitar pagar diferencias de golpe en la regularización anual."
+      }
+    ]
+  },
+  {
+    "slug": "calculadora-trimestre-iva-irpf",
+    "titulo_seo": "Simulador de Trimestre Autónomos 2027 (Modelo 303 IVA + Modelo 130 IRPF)",
+    "meta_desc": "Calcula cuánto pagarás en el trimestre de autónomos (Modelo 303 de IVA y Modelo 130 de IRPF) según tu tipo de actividad y cuánto reservar cada mes.",
+    "h1": "Simulador del Trimestre: Modelo 303 y Modelo 130",
+    "etiqueta": "Liquidación trimestral · IVA + IRPF",
+    "subtitulo": "Anticípate a los pagos de enero, abril, julio y octubre calculando exactamente qué te saldrá a ingresar de IVA e IRPF según tu actividad y clientes.",
+    "tipo_herramienta": "trimestre",
+    "importe_defecto": 2800,
+    "gastos_defecto": 400,
+    "actividad_defecto": "empresarial",
+    "resumen_corto": "Calcula tu pago trimestral de IVA (303) e IRPF (130) y descubre si estás exento del Modelo 130 por retenciones.",
+    "nota_fiscal": "Los profesionales dados de alta en epígrafes profesionales que facturan más del 70% de sus ingresos a empresas o autónomos españoles con retención de IRPF están exentos de presentar el Modelo 130 trimestral. En cambio, las actividades empresariales (reparto, talleres, comercio, reformas) o quienes facturan principalmente a particulares deben adelantar un 20% trimestral de su beneficio neto en el Modelo 130.",
+    "faqs": [
+      {
+        "pregunta": "¿Qué diferencia hay entre el Modelo 303 y el Modelo 130?",
+        "respuesta": "El Modelo 303 liquida el IVA (el IVA que cobraste en tus facturas menos el IVA que pagaste en tus gastos deducibles). El Modelo 130 es un pago a cuenta del IRPF equivalente al 20% de tu beneficio neto del trimestre (restando las retenciones que ya te hubieran practicado tus clientes)."
+      },
+      {
+        "pregunta": "¿Cuándo se presentan los impuestos trimestrales de autónomos?",
+        "respuesta": "Del 1 al 20 de abril (1T), del 1 al 20 de julio (2T), del 1 al 20 de octubre (3T) y del 1 al 30 de enero del año siguiente (4T). Si domicilias el pago en cuenta, el plazo suele cerrar el día 15 (25 en enero)."
+      },
+      {
+        "pregunta": "¿Qué ocurre en comercio minorista con Recargo de Equivalencia?",
+        "respuesta": "Los comerciantes minoristas en Recargo de Equivalencia no presentan Modelo 303 de IVA: pagan un recargo adicional en sus facturas de compra a proveedores (5,2% en productos al 21%) y el IVA que cobran a sus clientes se integra en su caja y tributa en el IRPF."
+      }
+    ]
+  },
+  {
+    "slug": "calculadora-tarifa-hora-autonomo",
+    "titulo_seo": "Calculadora de Tarifa Hora Mínima para Autónomos y Freelance (2027)",
+    "meta_desc": "Calcula a cuánto debes cobrar tu hora como freelance o autónomo en España teniendo en cuenta vacaciones, horas no facturables, gastos fijos e impuestos 2027.",
+    "h1": "Calculadora de Tarifa Hora Mínima Freelance",
+    "etiqueta": "Precio por hora real · Horas facturables",
+    "subtitulo": "No dividas tu sueldo deseado entre 160 horas: descuenta vacaciones, festivos y el tiempo que dedicas a presupuestos y gestión para fijar un precio por hora rentable.",
+    "tipo_herramienta": "tarifa_hora",
+    "importe_defecto": 2200,
+    "gastos_defecto": 350,
+    "actividad_defecto": "profesional",
+    "resumen_corto": "Calcula el precio mínimo por hora y por jornada contando vacaciones, gestión comercial e impuestos 2027.",
+    "nota_fiscal": "El error más frecuente al empezar como freelance es cobrar como si facturases 40 horas cada semana del año. En la realidad, entre vacaciones (4–5 semanas), festivos, bajas y tareas no facturables (buscar clientes, emitir facturas, formación), un autónomo suele facturar entre 20 y 28 horas netas a la semana durante 44–46 semanas al año.",
+    "faqs": [
+      {
+        "pregunta": "¿Por qué mi tarifa hora debe ser mucho más alta que el salario/hora de un empleado?",
+        "respuesta": "Porque como autónomo asumes tu propia cuota de Seguridad Social, tus gastos de gestoría, software o herramientas, no cobras vacaciones pagadas ni pagas extras y además dedicas entre un 25% y un 40% de tu jornada a tareas internas que no se facturan a clientes."
+      },
+      {
+        "pregunta": "¿La tarifa hora calculada incluye el IVA?",
+        "respuesta": "No. La tarifa mínima resultante es base imponible (sin IVA), que es como se presupuestan los servicios profesionales en España. Al emitir la factura añadirás el 21% de IVA (y restarás el 7% o 15% de IRPF si tu cliente es empresa o autónomo)."
+      },
+      {
+        "pregunta": "¿Cuántas semanas laborables conviene poner al año?",
+        "respuesta": "De las 52 semanas del año, restando 4 semanas de vacaciones, 2 semanas equivalentes en festivos nacionales/locales y 1–2 semanas de margen por imprevistos o enfermedad, lo prudente es calcular sobre 44 o 45 semanas efectivas."
+      }
+    ]
+  },
+  {
+    "slug": "calculadora-factura-autonomo",
+    "titulo_seo": "Calculadora de Factura de Autónomo 2027 (IVA 21%, IRPF 7%/15% y Recargo)",
+    "meta_desc": "Calcula al instante cualquier factura de autónomo: de Base Imponible a Total o al revés (desglosar IVA e IRPF desde un importe cerrado).",
+    "h1": "Calculadora Rápida de Factura (IVA + IRPF)",
+    "etiqueta": "Directa e inversa · Base ↔ Total factura",
+    "subtitulo": "Obtén al céntimo la Base Imponible, el IVA (21%, 10%, 4% o exento), la retención de IRPF (7% o 15%) y el Recargo de Equivalencia tanto si partes de la base como de un precio cerrado.",
+    "tipo_herramienta": "factura",
+    "importe_defecto": 1000,
+    "gastos_defecto": 0,
+    "actividad_defecto": "profesional",
+    "resumen_corto": "Calcula base imponible, IVA, retención IRPF y recargo de equivalencia hacia adelante o desde un total cerrado.",
+    "nota_fiscal": "Recuerda que la retención de IRPF (7% durante el año de alta y los dos siguientes como nuevo profesional; 15% general) solo se aplica cuando facturas a empresas o a otros autónomos residentes en España, nunca a particulares ni a clientes extranjeros. La retención reduce lo que te transfiere el cliente hoy porque él ingresa ese dinero a tu nombre en Hacienda (Modelo 111).",
+    "faqs": [
+      {
+        "pregunta": "¿Cómo saco la base imponible si acordé un total cerrado con IVA e IRPF?",
+        "respuesta": "Cambia el modo superior a 'Desde Total a cobrar': la calculadora divide automáticamente el importe pactado entre (1 + %IVA − %IRPF + %Recargo) para darte la base imponible exacta al céntimo sin errores de redondeo."
+      },
+      {
+        "pregunta": "¿Cuándo puedo aplicar el 7% de retención de IRPF en mis facturas?",
+        "respuesta": "Puedes aplicar el tipo reducido del 7% durante el año natural en que inicias tu actividad profesional y los dos años naturales siguientes, siempre que no hayas ejercido ninguna actividad económica en el año anterior. Conviene comunicarlo por escrito al cliente."
+      },
+      {
+        "pregunta": "¿Cuánto es el dinero 'realmente mío' en una factura con IVA y retención?",
+        "respuesta": "El IVA nunca es tuyo (va a Hacienda en el Modelo 303). Tu ingreso real antes de gastos e impuestos finales es siempre la Base Imponible: la parte que te retiene el cliente en IRPF ya cuenta como impuesto adelantado a tu favor."
+      }
+    ]
+  },
+  {
+    "slug": "autonomo-o-asalariado",
+    "titulo_seo": "Comparador Autónomo vs Asalariado 2027: ¿Qué Sueldo Equivale a tu Facturación?",
+    "meta_desc": "Descubre a qué salario bruto anual como empleado por cuenta ajena equivale tu facturación de autónomo en 2027, comparando neto en mano, cotizaciones e impuestos.",
+    "h1": "Comparador: ¿Autónomo o Asalariado en 2027?",
+    "etiqueta": "Equivalencia real 2027 · Cuenta propia vs ajena",
+    "subtitulo": "Compara tu facturación de autónomo con el sueldo bruto anual que necesitarías como trabajador contratado en 2027 para llevar exactamente el mismo dinero neto a casa.",
+    "tipo_herramienta": "comparador",
+    "importe_defecto": 3200,
+    "gastos_defecto": 400,
+    "actividad_defecto": "profesional",
+    "resumen_corto": "Calcula a qué sueldo bruto anual de asalariado equivale tu negocio de autónomo (conectado a nuestra calculadora laboral).",
+    "nota_fiscal": "Para comparar en igualdad de condiciones debes recordar los intangibles de una nómina por cuenta ajena: 30 días naturales de vacaciones retribuidas, indemnización en caso de despido, prestación por desempleo más sencilla de cobrar y una base de cotización habitual más alta (ya que la empresa aporta ~32% adicional). Esta herramienta calcula la equivalencia financiera pura en neto anual para que tomes decisiones con datos reales.",
+    "faqs": [
+      {
+        "pregunta": "¿Cuánto debo facturar como autónomo para igualar un sueldo de 30.000 € brutos?",
+        "respuesta": "Un asalariado de 30.000 € brutos en 2027 cobra en torno a 1.925 € netos al mes (en 12 pagas equivalentes). Para lograr ese mismo neto como autónomo sin tarifa plana y con 300–400 € de gastos mensuales, necesitas facturar alrededor de 3.100–3.250 € + IVA al mes (unos 37.500–39.000 €/año)."
+      },
+      {
+        "pregunta": "¿Cómo influye la Tarifa Plana en la comparación?",
+        "respuesta": "Durante el primer año con Tarifa Plana (~89,60 €/mes), el ahorro mensual de unos 250–350 € en cuota hace que ser autónomo requiera menos facturación inicial, pero siempre conviene evaluar la viabilidad del negocio con la cuota normal del segundo año."
+      },
+      {
+        "pregunta": "¿Puedo ver el desglose exacto de esa nómina equivalente?",
+        "respuesta": "Sí: en el panel de resultados tienes un botón directo que abre el salario bruto anual equivalente en nuestra calculadora de nóminas de laboral.utilhoy.com.es con todos los datos precargados."
+      }
+    ]
+  }
+]

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Calculadoras para Autónomos en España 2027 | Cuota RETA, Hucha Fiscal e IRPF{% endblock %}
+{% block description %}Suite gratuita para llevar la economía de tu negocio en 2027: cuánto facturar para ganar tu neto, 15 tramos RETA 31,60%, simulador de trimestre, tarifa hora y facturas.{% endblock %}
+{% block canonical %}{{ base_url }}/{% endblock %}
+{% block og_url %}{{ base_url }}/{% endblock %}
+
+{% block content %}
+<section class="hero-atelier">
+  <div class="hero-leaf">
+    <span class="badge-lime-dark">Actualizado 2027 · RETA 31,60% + Actividades</span>
+    <h1>Lleva tus números de autónomo con <span class="underline-terracotta">claridad real</span>.</h1>
+    <p class="hero-copy">
+      Calculadoras pensadas para tu actividad concreta —freelance, negocio con particulares, comercio minorista o actividad exenta— para saber cuánto facturar, qué tramo pagas en 2027 y cuánto apartar para Hacienda sin sustos trimestrales.
+    </p>
+    <div class="hero-cta-row">
+      <a href="/cuanto-facturar-autonomo/" class="btn-chamfer">Calcular cuánto debo facturar →</a>
+      <a href="/cuota-autonomos-2027/" class="btn-pill-outline">Ver cuota RETA 2027</a>
+    </div>
+  </div>
+
+  <!-- Bloque escultórico de métricas clave 2027 -->
+  <aside class="hero-monolith" aria-label="Claves fiscales 2027">
+    <div class="monolith-ring" aria-hidden="true">
+      <div class="ring-hole">
+        <span class="mono">2027</span>
+        <small>RETA</small>
+      </div>
+    </div>
+    <ul class="monolith-stats">
+      <li><span>Tipo cotización 2027</span><strong class="mono">31,60%</strong></li>
+      <li><span>Tarifa Plana + MEI</span><strong class="mono">~89,60 €/mes</strong></li>
+      <li><span>Cuota mínima tramo 1</span><strong class="mono">206,53 €/mes</strong></li>
+      <li><span>Societario mínimo</span><strong class="mono">~474,10 €/mes</strong></li>
+    </ul>
+  </aside>
+</section>
+
+<section class="tools-bento" aria-label="Catálogo de calculadoras para autónomos">
+  {% for h in herramientas %}
+  <article class="tool-tile tile-shape-{{ loop.index % 3 }}">
+    <span class="tile-kicker">{{ h.etiqueta }}</span>
+    <h2>{{ h.h1 }}</h2>
+    <p>{{ h.resumen_corto }}</p>
+    <a href="/{{ h.slug }}/" class="tile-link">Abrir herramienta <span>→</span></a>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="guide-strip" aria-label="Qué tiene en cuenta cada actividad">
+  <div class="guide-head">
+    <span class="tile-kicker">Adaptado a tu realidad fiscal</span>
+    <h2>4 regímenes que cambian por completo tus cuentas</h2>
+  </div>
+  <div class="regime-grid">
+    <div class="regime-pill-card">
+      <strong>Freelance / Profesional B2B</strong>
+      <p>Facturas con +21% IVA y retención IRPF (7% o 15%). Si superas el 70% con retención, quedas exento del Modelo 130.</p>
+    </div>
+    <div class="regime-pill-card">
+      <strong>Actividad empresarial</strong>
+      <p>Reparto, reformas, talleres o servicios a particulares: sin retención en factura, pero con hucha del 20% para el Modelo 130 + IVA 303.</p>
+    </div>
+    <div class="regime-pill-card">
+      <strong>Comercio (Recargo Equivalencia)</strong>
+      <p>No presentas Modelo 303: el IVA cobrado entra en tu caja y tributa en IRPF, pero pagas +5,2% de recargo al comprar mercancía.</p>
+    </div>
+    <div class="regime-pill-card">
+      <strong>Actividades exentas de IVA</strong>
+      <p>Sanidad, psicología o formación reglada: no cobras IVA al cliente, y el IVA de tus gastos se deduce como mayor coste en IRPF.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

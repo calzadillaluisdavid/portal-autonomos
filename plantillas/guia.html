@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Guía para Empezar a Ser Autónomo en España 2027: Paso a Paso y Rentabilidad{% endblock %}
+{% block description %}Guía clara para nuevos autónomos en 2027: pasos para darte de alta sin errores, Tarifa Plana, glosario fiscal y cuánto debes facturar al día según tu actividad.{% endblock %}
+{% block canonical %}{{ base_url }}/guia-empezar-autonomo/{% endblock %}
+{% block og_url %}{{ base_url }}/guia-empezar-autonomo/{% endblock %}
+
+{% block schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Cómo darse de alta y empezar a ser autónomo en España en 2027",
+  "description": "Pasos oficiales en Hacienda y Seguridad Social, consideraciones por actividad y cálculo de rentabilidad mínima antes de empezar.",
+  "step": [
+    { "@type": "HowToStep", "name": "Comprueba la rentabilidad mínima de tu actividad", "text": "Calcula cuánto necesitas facturar al día para cubrir gastos fijos, cuota RETA y tu sueldo objetivo tanto el primer año con Tarifa Plana como el segundo." },
+    { "@type": "HowToStep", "name": "Date de alta en Hacienda (Modelo 036)", "text": "Elige tu epígrafe IAE, tu régimen de IVA (General, Recargo de Equivalencia o Exento) y tu modalidad de IRPF." },
+    { "@type": "HowToStep", "name": "Tramita el alta en el RETA (Import@ss) y solicita Tarifa Plana", "text": "Haz el alta en Seguridad Social antes de empezar a trabajar y marca la cuota reducida estatal de 80 € + MEI." },
+    { "@type": "HowToStep", "name": "Separa tu Hucha Fiscal y configura tu facturación", "text": "Abre una cuenta aparte para apartar cada mes el IVA e IRPF pendiente y prepara facturas correlativas conformes a normativa." }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<nav class="crumbs" aria-label="Ruta">
+  <a href="/">AutónomosHoy</a> <span>/</span> <span>Guía para empezar</span>
+</nav>
+
+<section class="page-intro-leaf">
+  <span class="badge-lime-dark">Guía práctica 2027 · Desde cero y sin tecnicismos</span>
+  <h1>Cómo empezar a ser autónomo sin cometer errores</h1>
+  <p>
+    Antes de darte de alta en Hacienda, comprueba exactamente qué impuestos corresponden a tu oficio, cuánto debes generar al día para que te salga rentable (el año 1 y el año 2) y qué pasos debes seguir en orden.
+  </p>
+</section>
+
+<!-- COMPROBADOR INTERACTIVO POR ACTIVIDAD -->
+<section class="guide-checker" aria-labelledby="checker-h2">
+  <div class="checker-input">
+    <span class="tile-kicker">Paso 0 · Simulador según tu oficio</span>
+    <h2 id="checker-h2">Elige tu actividad para ver qué necesitas generar</h2>
+
+    <div class="field">
+      <label for="guia-actividad-select">
+        Actividad o profesión que vas a iniciar
+        <button type="button" class="help-tip" data-tip="Al elegir tu oficio cargamos su IVA real (21%, 10% o 0%), sus gastos típicos y las obligaciones que marca Hacienda para ese sector." aria-label="Ayuda sobre actividad">?</button>
+      </label>
+      <select id="guia-actividad-select">
+        {% for act in actividades %}
+        <option value="{{ act.id }}">{{ act.nombre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label for="guia-meta-neto">
+          Sueldo neto mínimo que quieres ganar (€/mes)
+          <button type="button" class="help-tip" data-tip="Dinero libre que quieres que te quede cada mes para vivir, después de pagar tus gastos del negocio, la cuota de autónomo y el IRPF." aria-label="Ayuda sobre sueldo neto">?</button>
+        </label>
+        <input type="number" id="guia-meta-neto" min="300" step="50" value="1500">
+      </div>
+      <div class="field">
+        <label for="guia-gastos">
+          Gastos fijos mensuales estimados (€ sin IVA)
+          <button type="button" class="help-tip" data-tip="Alquiler, combustible, gestoría (~50-70 €), software, materiales o seguro. Hemos pre-rellenado una media orientativa de tu sector que puedes ajustar." aria-label="Ayuda sobre gastos fijos">?</button>
+        </label>
+        <input type="number" id="guia-gastos" min="0" step="20" value="480">
+      </div>
+    </div>
+
+    <div class="activity-brief" id="guia-brief">
+      <div class="brief-row"><span>Epígrafe IAE orientativo:</span> <strong id="guia-epigrafe">—</strong></div>
+      <div class="brief-row"><span>IVA en tus ventas:</span> <strong id="guia-iva">—</strong></div>
+      <div class="brief-row"><span>Gastos habituales deducibles:</span> <span id="guia-gastos-clave">—</span></div>
+      <p class="brief-warning" id="guia-aviso">—</p>
+    </div>
+  </div>
+
+  <!-- RESUMEN VERDE BOSQUE DE RENTABILIDAD AÑO 1 VS AÑO 2 -->
+  <aside class="emerald-board" style="position: static;" aria-live="polite">
+    <div class="board-stack">
+      <div>
+        <span class="board-eyebrow">Lo mínimo para que esta actividad sea rentable</span>
+        <p class="board-big mono" id="guia-fact-dia">0,00 €/día</p>
+        <p class="board-sub">
+          Facturación objetivo año 1 (Tarifa Plana): <strong id="guia-fact-mes-y1" class="mono">0,00 €/mes</strong>
+        </p>
+      </div>
+
+      <div class="year-compare">
+        <div class="year-card">
+          <span>Año 1 · Con Tarifa Plana (~89,60 €)</span>
+          <strong class="mono lime-text" id="guia-y1-mes">0 €/mes</strong>
+          <small id="guia-y1-eq">Mínimo para cubrir gastos: 0 €/día</small>
+        </div>
+        <div class="year-card">
+          <span>Año 2 · Cuota real RETA 2027</span>
+          <strong class="mono" id="guia-y2-mes">0 €/mes</strong>
+          <small id="guia-y2-cuota">Cuota estimada: 0 €/mes</small>
+        </div>
+      </div>
+
+      <div class="vault-cut">
+        <div class="vault-top">
+          <span class="vault-label">Hucha Fiscal mensual (Año 1)</span>
+          <strong class="vault-amount mono" id="guia-hucha">0,00 €/mes</strong>
+        </div>
+        <p class="vault-detail">Dinero de impuestos que debes apartar cada mes para llegar tranquilo al trimestre.</p>
+      </div>
+
+      <a id="guia-to-planner" href="/planificador-diario-autonomo/" class="bridge-pill" style="align-self: stretch; text-align: center;">
+        Crear mi Plan Diario descargable (PDF / Excel) →
+      </a>
+    </div>
+  </aside>
+</section>
+
+<!-- RUTA EN 7 PASOS CLAROS -->
+<section class="steps-leaf" aria-labelledby="steps-h2">
+  <span class="tile-kicker">Hoja de ruta oficial · En orden exacto</span>
+  <h2 id="steps-h2">7 pasos para darte de alta como autónomo en España</h2>
+
+  <ol class="roadmap-steps">
+    <li>
+      <span class="step-badge mono">01</span>
+      <div>
+        <h3>Valida tus números antes de cursar el alta (Año 1 y Año 2)</h3>
+        <p>Comprueba si tu negocio se sostiene <strong>sin Tarifa Plana</strong>. Muchos proyectos funcionan pagando 89,60 €/mes el primer año, pero se ahogan cuando pasan a pagar 300–450 €/mes el segundo año. Usa el <a href="/planificador-diario-autonomo/">Planificador Diario</a> para saber cuántos clientes o servicios diarios necesitas.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-badge mono">02</span>
+      <div>
+        <h3>Consigue tu Certificado Digital o Cl@ve Permanente</h3>
+        <p>Te ahorrará colas y te permitirá hacer el alta gratis online (o dar acceso a un Punto PAE gratuito). El certificado de la FNMT se obtiene en pocos días validando tu identidad con DNI.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-badge mono">03</span>
+      <div>
+        <h3>Elige tu epígrafe IAE y date de alta en Hacienda (Modelo 036)</h3>
+        <p>Comunicas a la Agencia Tributaria qué actividad vas a ejercer (<em>empresarial</em> o <em>profesional</em>), la fecha de inicio, tus obligaciones de IVA (General, Recargo de Equivalencia o Exento) y si tributas en Estimación Directa Simplificada o Módulos. <strong>Importante:</strong> si vas a facturar a empresas de la Unión Europea (Google, clientes europeos...), marca también el alta en el <strong>ROI</strong>.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-badge mono">04</span>
+      <div>
+        <h3>Date de alta en la Seguridad Social (RETA) y pide la Tarifa Plana</h3>
+        <p>Tramítalo en el portal <strong>Import@ss</strong> <em>antes</em> del día en que empieces a trabajar (hasta 60 días antes). Indica tu previsión de rendimientos netos mensuales para elegir tramo y marca la <strong>Tarifa Plana</strong> (~89,60 €/mes con MEI en 2027) si no has sido autónomo en los últimos 2 años (3 si ya disfrutaste de bonificación). <em>Ojo:</em> puedes cursar ambos trámites gratis en un solo formulario a través de un <strong>Punto PAE (CIRCE)</strong>.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-badge mono">05</span>
+      <div>
+        <h3>Abre una cuenta bancaria separada y crea tu «Hucha Fiscal»</h3>
+        <p>No mezcles tus ingresos del negocio con la cuenta personal del supermercado. Cada vez que cobres una factura, aparta el IVA (no es tuyo) y la reserva de IRPF en una subcuenta o cuenta aparte para que enero, abril, julio y octubre nunca sean un susto.</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-badge mono">06</span>
+      <div>
+        <h3>Configura tus facturas correctamente y guarda todos los justificantes</h3>
+        <p>Todas tus facturas deben llevar numeración correlativa sin saltos, fecha, tus datos fiscales, los del cliente, concepto, Base Imponible, IVA y retención de IRPF (si corresponde). Para deducir gastos necesitas <strong>factura completa a tu nombre</strong> (un ticket simplificado de gasolinera o tienda no sirve para deducir el IVA).</p>
+      </div>
+    </li>
+    <li>
+      <span class="step-badge mono">07</span>
+      <div>
+        <h3>Apunta el calendario trimestral y revisa tu tramo cada 2 meses</h3>
+        <p>Los impuestos trimestrales (Modelos 303 de IVA, 130 de IRPF y 111/115 si tienes alquiler o colaboradores) se presentan del 1 al 20 de <strong>abril, julio, octubre</strong> y del 1 al 30 de <strong>enero</strong>. Además, puedes cambiar tu cuota de autónomos hasta 6 veces al año en Import@ss si facturas más o menos de lo previsto.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- GLOSARIO EXPRÉS SIN TECNICISMOS -->
+<section class="guide-strip" aria-labelledby="glosario-h2">
+  <div class="guide-head">
+    <span class="tile-kicker">Diccionario exprés de supervivencia</span>
+    <h2 id="glosario-h2">6 conceptos que todo nuevo autónomo debe entender en 2 minutos</h2>
+  </div>
+  <div class="glossary-grid">
+    <article class="regime-pill-card">
+      <strong>Base Imponible</strong>
+      <p>Es el precio real de tu trabajo <em>sin sumar IVA ni restar IRPF</em>. Cuando alguien pregunta cuánto facturas, siempre se habla de Base Imponible.</p>
+    </article>
+    <article class="regime-pill-card">
+      <strong>IVA Repercutido vs. Soportado</strong>
+      <p>El repercutido es el que cobras a tus clientes; el soportado es el que pagas al comprar gastos. Cada trimestre ingresas a Hacienda solo la diferencia (Modelo 303).</p>
+    </article>
+    <article class="regime-pill-card">
+      <strong>Retención IRPF (7% / 15%)</strong>
+      <p>Adelanto de impuestos que te descuenta tu cliente empresa en la factura y lo ingresa él en Hacienda a tu nombre. Los nuevos profesionales pueden aplicar el 7% sus primeros 3 años.</p>
+    </article>
+    <article class="regime-pill-card">
+      <strong>Modelo 130 (el 20% trimestral)</strong>
+      <p>Pago a cuenta del IRPF equivalente al 20% de tu beneficio neto del trimestre. Los profesionales que facturan más del 70% con retención están exentos de presentarlo.</p>
+    </article>
+    <article class="regime-pill-card">
+      <strong>Cuota RETA y MEI (31,60%)</strong>
+      <p>Es tu cotización mensual a la Seguridad Social (cubre baja médica, jubilación y cese). Se calcula según tus ingresos reales netos en 15 tramos oficiales.</p>
+    </article>
+    <article class="regime-pill-card">
+      <strong>Estimación Directa vs. Módulos</strong>
+      <p>En Estimación Directa pagas impuestos sobre tu beneficio real (ingresos menos gastos). En Módulos (solo ciertos oficios como taxi, bares o reformas) pagas una cuota fija según metros, personal o potencia.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/app.js" defer></script>
+{% endblock %}

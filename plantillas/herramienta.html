@@ -1,0 +1,480 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.titulo_seo }}{% endblock %}
+{% block description %}{{ item.meta_desc }}{% endblock %}
+{% block canonical %}{{ base_url }}/{{ item.slug }}/{% endblock %}
+{% block og_url %}{{ base_url }}/{{ item.slug }}/{% endblock %}
+{% block og_title %}{{ item.titulo_seo }}{% endblock %}
+{% block og_desc %}{{ item.meta_desc }}{% endblock %}
+
+{% block schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for faq in item.faqs %}
+    {
+      "@type": "Question",
+      "name": {{ faq.pregunta | tojson }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ faq.respuesta | tojson }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<nav class="crumbs no-print" aria-label="Ruta">
+  <a href="/">AutónomosHoy</a> <span>/</span> <span>{{ item.h1 }}</span>
+</nav>
+
+<section class="page-intro-leaf no-print">
+  <span class="badge-lime-dark">{{ item.etiqueta }}</span>
+  <h1>{{ item.h1 }}</h1>
+  <p>{{ item.subtitulo }}</p>
+</section>
+
+<div class="print-banner">
+  <p class="print-kicker">UtilHoy · autonomos.utilhoy.com.es</p>
+  <h2>Informe orientativo: {{ item.h1 }}</h2>
+  <p id="print-meta-line"></p>
+</div>
+
+<section class="workspace" aria-label="Calculadora de autónomos">
+  <!-- PANEL IZQUIERDO: HOJA DE CONFIGURACIÓN -->
+  <form id="autonomo-form"
+        class="input-leaf no-print"
+        data-tool-type="{{ item.tipo_herramienta }}"
+        data-default-amount="{{ item.importe_defecto }}"
+        data-default-gastos="{{ item.gastos_defecto }}"
+        data-default-act="{{ item.actividad_defecto }}">
+
+    {% if item.tipo_herramienta != 'factura' %}
+    <!-- MODO SIMULADOR ECONÓMICO (INVERSO / CUOTA / TRIMESTRE / TARIFA HORA / COMPARADOR) -->
+    <div id="sim-fields" class="form-stack">
+      <div class="field">
+        <label for="activity-preset">
+          1. Elige tu actividad específica (autocompleta impuestos y gastos)
+          <button type="button" class="help-tip" data-tip="Selecciona tu profesión para configurar automáticamente su régimen fiscal, tipo de IVA (21%, 10% o 0%) y una referencia de gastos típicos." aria-label="Ayuda sobre actividad específica">?</button>
+        </label>
+        <select id="activity-preset">
+          <option value="custom">— Configuración manual por régimen fiscal —</option>
+          {% for act in actividades %}
+          <option value="{{ act.id }}">{{ act.nombre }}</option>
+          {% endfor %}
+        </select>
+        <small id="activity-tip-banner" class="inline-note" hidden></small>
+      </div>
+
+      <div class="field">
+        <label>
+          Régimen fiscal aplicado
+          <button type="button" class="help-tip" data-tip="Define cómo liquidas el IVA y el IRPF. Freelance B2B lleva retención en factura; Empresarial presenta Modelo 130; Comercio en Recargo de Equivalencia no presenta Modelo 303; Exento no cobra IVA." aria-label="Ayuda sobre régimen fiscal">?</button>
+        </label>
+        <div class="capsule-grid" role="group" aria-label="Tipo de actividad económica">
+          <button type="button" class="cap-btn" data-act="profesional">
+            <strong>Freelance / Profesional</strong>
+            <small>B2B · IVA + Retención</small>
+          </button>
+          <button type="button" class="cap-btn" data-act="empresarial">
+            <strong>Empresarial / Particulares</strong>
+            <small>IVA 303 + Mod. 130</small>
+          </button>
+          <button type="button" class="cap-btn" data-act="comercio_re">
+            <strong>Comercio (Recargo Eq.)</strong>
+            <small>Sin 303 · +5,2% compras</small>
+          </button>
+          <button type="button" class="cap-btn" data-act="exento_iva">
+            <strong>Exento de IVA</strong>
+            <small>Sanidad / Formación</small>
+          </button>
+        </div>
+        <input type="hidden" id="act-input" value="{{ item.actividad_defecto }}">
+        <input type="hidden" id="iva-venta-input" value="21">
+      </div>
+
+      <div class="field">
+        <label>
+          2. ¿Desde qué dato prefieres calcular?
+          <button type="button" class="help-tip" data-tip="En modo inverso escribes cuánto quieres que te quede limpio en mano y calculamos cuánto debes facturar; en modo directo partes de lo que ya facturas." aria-label="Ayuda sobre dirección de cálculo">?</button>
+        </label>
+        <div class="pill-switch" role="group" aria-label="Dirección del cálculo">
+          <button type="button" class="ps-btn" data-dir="inverso">Quiero ganar X € netos</button>
+          <button type="button" class="ps-btn" data-dir="directo">Facturo X € al mes</button>
+        </div>
+        <input type="hidden" id="dir-input" value="{{ 'inverso' if item.tipo_herramienta in ['inverso', 'tarifa_hora'] else 'directo' }}">
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label for="main-amount">
+            <span id="main-amount-label">Objetivo neto limpio al mes (€)</span>
+            <button type="button" class="help-tip" data-tip="Si estás en modo facturación, introduce siempre la Base Imponible (sin sumar el IVA, ya que el IVA no es ingreso tuyo)." aria-label="Ayuda importe principal">?</button>
+          </label>
+          <input type="number" id="main-amount" min="100" step="10" required value="{{ item.importe_defecto }}">
+          <small id="main-amount-help">Dinero libre en tu bolsillo tras gastos, cuota e impuestos.</small>
+        </div>
+        <div class="field">
+          <label for="gastos-mes">
+            Gastos deducibles al mes (€ sin IVA)
+            <button type="button" class="help-tip" data-tip="Solo costes vinculados a tu actividad con factura completa a tu nombre: gestoría, alquiler, combustible, software o compra de mercancía. No incluyas aquí tu cuota de autónomos." aria-label="Ayuda gastos deducibles">?</button>
+          </label>
+          <input type="number" id="gastos-mes" min="0" step="10" value="{{ item.gastos_defecto }}">
+          <small>Gestoría, alquiler, combustible, software, mercancía...</small>
+        </div>
+      </div>
+
+      <!-- Solo visible en Calculadora de Tarifa Hora -->
+      <div id="hourly-extras" class="sand-inset" {% if item.tipo_herramienta != 'tarifa_hora' %}hidden{% endif %}>
+        <p class="inset-title">Tiempo realmente facturable</p>
+        <div class="two-col">
+          <div class="field">
+            <label for="horas-facturables-sem">
+              Horas facturables / semana
+              <button type="button" class="help-tip" data-tip="De una semana de 40 horas, descuenta el tiempo que pasas haciendo presupuestos, facturas o buscando clientes. Lo realista suele estar entre 22 y 28 h." aria-label="Ayuda horas facturables">?</button>
+            </label>
+            <input type="number" id="horas-facturables-sem" min="5" max="60" step="1" value="25">
+          </div>
+          <div class="field">
+            <label for="semanas-anio">
+              Semanas trabajadas / año
+              <button type="button" class="help-tip" data-tip="Un año tiene 52 semanas. Descontando 4 semanas de vacaciones, festivos y posibles bajas, suele calcularse sobre 44 o 45 semanas." aria-label="Ayuda semanas al año">?</button>
+            </label>
+            <input type="number" id="semanas-anio" min="20" max="52" step="1" value="45">
+          </div>
+        </div>
+      </div>
+
+      <!-- Opciones rápidas de situación RETA y retenciones -->
+      <div class="sand-inset">
+        <p class="inset-title">Tu situación en 2027</p>
+        <div class="toggle-list">
+          <label class="toggle-chip">
+            <input type="checkbox" id="chk-tarifa-plana">
+            <span>Tengo <strong>Tarifa Plana</strong> (~89,60 €/mes con MEI)</span>
+            <button type="button" class="help-tip" data-tip="Cuota reducida de 80 € + MEI durante tus primeros 12 meses de alta si no fuiste autónomo en los últimos 2 años." aria-label="Ayuda Tarifa Plana">?</button>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="chk-societario">
+            <span>Soy <strong>Autónomo Societario / Colaborador</strong> (mín. ~474 €/mes)</span>
+            <button type="button" class="help-tip" data-tip="Administradores de sociedades mercantiles (SL) o familiares colaboradores. Tienen una base mínima más alta y deducción RETA del 3% en lugar del 7%." aria-label="Ayuda Societario">?</button>
+          </label>
+          <label class="toggle-chip" id="wrap-nuevo-prof">
+            <input type="checkbox" id="chk-nuevo-prof">
+            <span>Nuevo profesional: retención reducida <strong>7% IRPF</strong> (en vez de 15%)</span>
+            <button type="button" class="help-tip" data-tip="Puedes aplicar 7% en tus facturas a empresas durante el año de alta y los dos siguientes para tener más liquidez mensual." aria-label="Ayuda retención 7%">?</button>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="chk-pluriactividad">
+            <span>Estoy en <strong>Pluriactividad</strong> (también tengo nómina por cuenta ajena)</span>
+            <button type="button" class="help-tip" data-tip="Si además tienes un empleo con nómina, tu beneficio de autónomo se suma encima de tu sueldo y tributa al tipo marginal de IRPF." aria-label="Ayuda Pluriactividad">?</button>
+          </label>
+        </div>
+
+        <div class="field" id="sim-pluri-wrap" hidden style="margin-top: 12px;">
+          <label for="sim-marginal">Tipo marginal IRPF por tu nómina actual</label>
+          <select id="sim-marginal">
+            <option value="24">24% (Nómina ~13.000 € – 20.000 €/año)</option>
+            <option value="30" selected>30% (Nómina ~20.000 € – 35.000 €/año)</option>
+            <option value="37">37% (Nómina ~35.000 € – 60.000 €/año)</option>
+            <option value="45">45% (Nómina > 60.000 €/año)</option>
+          </select>
+        </div>
+
+        <div class="field" id="b2b-wrap" style="margin-top: 12px;">
+          <label for="pct-b2b">
+            % de facturas con retención IRPF (clientes empresa): <strong id="pct-b2b-val" class="mono">100%</strong>
+            <button type="button" class="help-tip" data-tip="Solo retienen IRPF los clientes que son empresas o autónomos españoles. Si al menos el 70% de tus ingresos llevan retención, te libras del Modelo 130 trimestral." aria-label="Ayuda porcentaje B2B">?</button>
+          </label>
+          <input type="range" id="pct-b2b" min="0" max="100" step="5" value="100">
+          <small id="b2b-hint">Con 70% o más con retención quedas exento del Modelo 130 trimestral.</small>
+        </div>
+      </div>
+
+      <p id="form-error" class="error-msg" role="alert"></p>
+      <button type="submit" class="btn-chamfer btn-wide">Recalcular economía 2027</button>
+    </div>
+
+    {% else %}
+    <!-- MODO ESPECIALIZADO: CALCULADORA RÁPIDA DE FACTURA -->
+    <div id="invoice-fields" class="form-stack">
+      <div class="field">
+        <label>1. ¿Qué importe conoces?</label>
+        <div class="pill-switch" role="group" aria-label="Modo de cálculo de factura">
+          <button type="button" class="ps-btn is-active" data-inv-dir="base_to_total">Desde Base Imponible</button>
+          <button type="button" class="ps-btn" data-inv-dir="total_to_base">Desde Total cerrado</button>
+        </div>
+        <input type="hidden" id="inv-dir" value="base_to_total">
+      </div>
+
+      <div class="field">
+        <label for="inv-amount" id="inv-amount-label">Base imponible de la factura (€)</label>
+        <input type="number" id="inv-amount" min="1" step="0.01" required value="{{ item.importe_defecto }}">
+        <small id="inv-amount-help">Importe del servicio o producto antes de sumar IVA o restar IRPF.</small>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label for="inv-iva">Tipo de IVA</label>
+          <select id="inv-iva">
+            <option value="21" selected>21% — General</option>
+            <option value="10">10% — Reducido</option>
+            <option value="4">4% — Superreducido</option>
+            <option value="0">0% — Exento / Intracomunitario</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inv-irpf">Retención IRPF</label>
+          <select id="inv-irpf">
+            <option value="15" selected>15% — Profesional general</option>
+            <option value="7">7% — Nuevo profesional (primeros 3 años)</option>
+            <option value="0">0% — Sin retención (particulares / empresarial)</option>
+            <option value="2">2% — Actividades agrícolas / ganaderas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="inv-re">Recargo de Equivalencia (solo si vendes a minoristas en RE)</label>
+        <select id="inv-re">
+          <option value="0" selected>No aplica (0%)</option>
+          <option value="5.2">5,2% (productos al 21% IVA)</option>
+          <option value="1.4">1,4% (productos al 10% IVA)</option>
+          <option value="0.5">0,5% (productos al 4% IVA)</option>
+        </select>
+      </div>
+
+      <p id="form-error" class="error-msg" role="alert"></p>
+      <button type="submit" class="btn-chamfer btn-wide">Calcular factura</button>
+    </div>
+    {% endif %}
+  </form>
+
+  <!-- PANEL DERECHO: TABLERO VERDE BOSQUE + DONUT + BÓVEDA FISCAL -->
+  <aside class="emerald-board" aria-live="polite">
+    {% if item.tipo_herramienta != 'factura' %}
+    <div id="sim-results" class="board-stack">
+      <div class="board-hero">
+        <span class="board-eyebrow" id="res-eyebrow">Facturación mínima mensual (base sin IVA)</span>
+        <p class="board-big mono" id="res-big">0,00 €</p>
+        <p class="board-sub" id="res-sub-line">
+          Neto limpio al bolsillo: <strong id="res-sub-neto" class="mono">0,00 €/mes</strong> ·
+          Tramo 2027: <strong id="res-sub-tramo" class="mono">—</strong>
+        </p>
+      </div>
+
+      <!-- ANILLO DONUT CIRCULAR EN VIVO -->
+      <div class="donut-panel">
+        <div class="donut-ring" id="donut-ring" role="img" aria-label="Distribución porcentual del dinero">
+          <div class="donut-core">
+            <strong id="donut-center-pct" class="mono">0%</strong>
+            <span>Para ti</span>
+          </div>
+        </div>
+        <ul class="donut-legend">
+          <li><i class="dot-lime"></i><span>Tu bolsillo</span><strong id="leg-neto" class="mono">0%</strong></li>
+          <li><i class="dot-terra"></i><span>Hacienda (IRPF)</span><strong id="leg-irpf" class="mono">0%</strong></li>
+          <li><i class="dot-amber"></i><span>Cuota RETA</span><strong id="leg-reta" class="mono">0%</strong></li>
+          <li><i class="dot-slate"></i><span>Gastos negocio</span><strong id="leg-gas" class="mono">0%</strong></li>
+        </ul>
+      </div>
+
+      <!-- BÓVEDA BISELADA: HUCHA FISCAL (DINERO INTOCABLE) -->
+      <div class="vault-cut">
+        <div class="vault-top">
+          <span class="vault-label">Hucha Fiscal · Aparta cada mes</span>
+          <strong class="vault-amount mono" id="vault-mes">0,00 €/mes</strong>
+        </div>
+        <p class="vault-detail" id="vault-detail">
+          Equivale a <strong id="vault-trim" class="mono">0,00 €</strong> cada trimestre (IVA 303 + IRPF pendiente). No toques este dinero.
+        </p>
+      </div>
+
+      <!-- TARJETA ESPECIAL TARIFA HORA -->
+      <div id="hourly-result-box" class="special-callout" {% if item.tipo_herramienta != 'tarifa_hora' %}hidden{% endif %}>
+        <div class="callout-pair">
+          <div>
+            <span>Tarifa hora mínima (sin IVA)</span>
+            <strong class="mono lime-text" id="out-tarifa-hora">0,00 €/h</strong>
+          </div>
+          <div>
+            <span>Jornada de 8 h</span>
+            <strong class="mono" id="out-tarifa-dia">0,00 €/día</strong>
+          </div>
+        </div>
+        <small id="out-horas-anio">Sobre 1.125 horas facturables/año</small>
+      </div>
+
+      <!-- TARJETA ESPECIAL COMPARADOR ASALARIADO -->
+      <div id="compare-result-box" class="special-callout" {% if item.tipo_herramienta != 'comparador' %}hidden{% endif %}>
+        <span>Para llevar el mismo neto como asalariado en 2027 necesitarías:</span>
+        <p class="callout-big mono lime-text" id="out-sal-bruto-anual">0,00 € brutos/año</p>
+        <small id="out-sal-bruto-mes">Equivalente a 0,00 €/mes brutos (en 12 pagas)</small>
+        <a id="out-sal-link" href="https://laboral.utilhoy.com.es/calculadora-sueldo-neto-2027/" class="bridge-pill no-print">
+          Abrir esa nómina en laboral.utilhoy.com.es ↗
+        </a>
+      </div>
+
+      <!-- DESGLOSE NUMÉRICO COMPLETO -->
+      <div class="ledger">
+        <div class="ledger-row">
+          <span>Facturación mensual (base imponible)</span>
+          <strong class="mono" id="out-fact-base">0,00 €</strong>
+        </div>
+        <div class="ledger-row muted">
+          <span>Total cobrado en banco (con IVA / retenciones)</span>
+          <strong class="mono" id="out-fact-caja">0,00 €</strong>
+        </div>
+        <div class="ledger-row muted">
+          <span>Gastos deducibles del negocio</span>
+          <strong class="mono" id="out-gastos">-0,00 €</strong>
+        </div>
+        <div class="ledger-row">
+          <span>Cuota Autónomos 2027 (<span id="out-tramo-badge">Tramo</span>)</span>
+          <strong class="mono" id="out-cuota-reta">-0,00 €</strong>
+        </div>
+        <div class="ledger-row">
+          <span>IRPF real estimado (<span id="out-irpf-tipo">0%</span>)</span>
+          <strong class="mono" id="out-irpf-mes">-0,00 €</strong>
+        </div>
+        <div class="ledger-row highlight-lime">
+          <span>Neto real limpio al mes</span>
+          <strong class="mono" id="out-neto-mes">0,00 €</strong>
+        </div>
+      </div>
+
+      <!-- RESUMEN DE MODELOS TRIMESTRALES -->
+      <div class="quarter-strip">
+        <div>
+          <span>Modelo 303 (IVA trimestre)</span>
+          <strong class="mono" id="out-iva-trim">0,00 €</strong>
+        </div>
+        <div>
+          <span>Modelo 130 (IRPF trimestre)</span>
+          <strong class="mono" id="out-mod130-trim">0,00 €</strong>
+        </div>
+      </div>
+      <p class="regime-alert" id="out-regime-note"></p>
+
+      <div class="board-actions no-print">
+        <button type="button" id="btn-pdf" class="btn-glass-dark">Guardar en PDF</button>
+        <button type="button" id="btn-share" class="btn-glass-dark">Copiar enlace</button>
+      </div>
+      <p id="share-msg" class="share-status no-print" role="status"></p>
+    </div>
+
+    {% else %}
+    <!-- RESULTADOS ESPECIALIZADOS DE FACTURA -->
+    <div id="invoice-results" class="board-stack">
+      <div class="board-hero">
+        <span class="board-eyebrow">Total a transferir por el cliente</span>
+        <p class="board-big mono" id="inv-out-total">0,00 €</p>
+        <p class="board-sub">
+          Ingreso real para tu negocio (Base): <strong id="inv-out-base-sub" class="mono">0,00 €</strong>
+        </p>
+      </div>
+
+      <div class="ledger">
+        <div class="ledger-row">
+          <span>Base imponible</span>
+          <strong class="mono" id="inv-out-base">0,00 €</strong>
+        </div>
+        <div class="ledger-row">
+          <span>+ IVA (<span id="inv-lbl-iva">21%</span>)</span>
+          <strong class="mono" id="inv-out-iva">+0,00 €</strong>
+        </div>
+        <div class="ledger-row" id="inv-row-re" hidden>
+          <span>+ Recargo Equivalencia (<span id="inv-lbl-re">0%</span>)</span>
+          <strong class="mono" id="inv-out-re">+0,00 €</strong>
+        </div>
+        <div class="ledger-row">
+          <span>− Retención IRPF (<span id="inv-lbl-irpf">15%</span>)</span>
+          <strong class="mono" id="inv-out-irpf">-0,00 €</strong>
+        </div>
+        <div class="ledger-row highlight-lime">
+          <span>Total factura (a cobrar)</span>
+          <strong class="mono" id="inv-out-final">0,00 €</strong>
+        </div>
+      </div>
+
+      <div class="vault-cut">
+        <div class="vault-top">
+          <span class="vault-label">IVA de esta factura (no es tuyo)</span>
+          <strong class="vault-amount mono" id="inv-vault-iva">0,00 €</strong>
+        </div>
+        <p class="vault-detail">
+          El cliente ingresará además <strong id="inv-out-irpf-note" class="mono">0,00 €</strong> a Hacienda a tu nombre en concepto de IRPF adelantado.
+        </p>
+      </div>
+
+      <div class="board-actions no-print">
+        <button type="button" id="btn-pdf" class="btn-glass-dark">Guardar en PDF</button>
+        <button type="button" id="btn-share" class="btn-glass-dark">Copiar enlace</button>
+      </div>
+      <p id="share-msg" class="share-status no-print" role="status"></p>
+    </div>
+    {% endif %}
+  </aside>
+</section>
+
+{% if item.tipo_herramienta != 'factura' %}
+<!-- TABLA INTERACTIVA DE LOS 15 TRAMOS RETA 2027 (SE ILUMINA TU TRAMO EN VIVO) -->
+<section class="tramos-leaf no-print" aria-labelledby="tramos-title">
+  <details {% if item.tipo_herramienta == 'cuota' %}open{% endif %}>
+    <summary id="tramos-title">Tabla completa de los 15 tramos RETA 2027 (tipo 31,60% · tu tramo resaltado)</summary>
+    <div class="table-scroll">
+      <table class="reta-table" id="reta-table">
+        <thead>
+          <tr>
+            <th>Tramo</th>
+            <th>Rendimiento neto mensual RETA</th>
+            <th>Base mínima</th>
+            <th>Cuota mínima 2027 (31,60%)</th>
+          </tr>
+        </thead>
+        <tbody id="reta-tbody"></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+{% endif %}
+
+<section class="note-leaf">
+  <h2>Qué debes tener en cuenta</h2>
+  <p>{{ item.nota_fiscal }}</p>
+</section>
+
+<section class="faq-leaf no-print" aria-labelledby="faq-h2">
+  <h2 id="faq-h2">Preguntas frecuentes</h2>
+  <div class="faq-stack">
+    {% for faq in item.faqs %}
+    <details {% if loop.first %}open{% endif %}>
+      <summary>{{ faq.pregunta }}</summary>
+      <p>{{ faq.respuesta }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="related-band no-print" aria-label="Otras herramientas para autónomos">
+  <h2>Otras calculadoras del portal</h2>
+  <div class="related-row">
+    {% for otra in relacionadas %}
+    <a href="/{{ otra.slug }}/" class="tool-tile tile-shape-{{ loop.index % 3 }}">
+      <span class="tile-kicker">{{ otra.etiqueta }}</span>
+      <h3>{{ otra.h1 }}</h3>
+      <span class="tile-link">Abrir <span>→</span></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/app.js" defer></script>
+{% endblock %}

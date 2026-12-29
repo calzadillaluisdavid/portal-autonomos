@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block title %}Planificador Diario de Rentabilidad para Autónomos 2027 (PDF y Excel){% endblock %}
+{% block description %}Crea gratis tu plan diario y mensual según tu actividad: punto de equilibrio para cubrir la cuota de autónomo, facturación diaria objetivo y descarga en PDF o Excel/CSV.{% endblock %}
+{% block canonical %}{{ base_url }}/planificador-diario-autonomo/{% endblock %}
+{% block og_url %}{{ base_url }}/planificador-diario-autonomo/{% endblock %}
+
+{% block content %}
+<nav class="crumbs no-print" aria-label="Ruta">
+  <a href="/">AutónomosHoy</a> <span>/</span> <span>Planificador Diario</span>
+</nav>
+
+<section class="page-intro-leaf no-print">
+  <span class="badge-lime-dark">Plan de acción descargable · PDF + Excel / CSV</span>
+  <h1>Planificador Diario de Rentabilidad para Autónomos</h1>
+  <p>
+    Convierte tus impuestos y gastos fijos en una meta diaria clara: descubre cuánto debes generar cada día trabajado simplemente para <strong>cubrir costes y cuota</strong>, cuánto necesitas para lograr tu <strong>sueldo neto objetivo</strong> y descarga tu plan de seguimiento.
+  </p>
+</section>
+
+<!-- CABECERA PARA PDF -->
+<div class="print-banner">
+  <p class="print-kicker">UtilHoy · Plan de Rentabilidad Autónomo 2027</p>
+  <h2 id="plan-print-title">Plan Diario y Mensual de Actividad</h2>
+  <p id="plan-print-meta"></p>
+</div>
+
+<section class="workspace" aria-label="Configurador del plan diario">
+  <!-- PANEL IZQUIERDO: PARÁMETROS DEL PLAN -->
+  <form id="planner-form" class="input-leaf no-print">
+    <div class="form-stack">
+      <div class="field">
+        <label for="plan-actividad">
+          1. Selecciona tu actividad
+          <button type="button" class="help-tip" data-tip="Carga automáticamente el régimen fiscal, el IVA de venta (21%, 10% o 0%), gastos típicos y precio medio de tu sector. Puedes modificar cualquier cifra después." aria-label="Ayuda sobre actividad">?</button>
+        </label>
+        <select id="plan-actividad">
+          {% for act in actividades %}
+          <option value="{{ act.id }}">{{ act.nombre }}</option>
+          {% endfor %}
+        </select>
+        <small id="plan-act-note" class="inline-note"></small>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label for="plan-neto">
+            Ganancia neta deseada (€/mes)
+            <button type="button" class="help-tip" data-tip="El dinero limpio que quieres que te quede en el bolsillo cada mes tras descontar gastos, cuota de autónomos e IRPF." aria-label="Ayuda ganancia neta">?</button>
+          </label>
+          <input type="number" id="plan-neto" min="200" step="50" value="1800" required>
+        </div>
+        <div class="field">
+          <label for="plan-gastos">
+            Gastos fijos mensuales (€ sin IVA)
+            <button type="button" class="help-tip" data-tip="Suma todos los costes fijos mensuales de tu negocio (local, furgoneta, combustible, gestoría, materiales, software) sin incluir la cuota de autónomos ni el IVA." aria-label="Ayuda gastos fijos">?</button>
+          </label>
+          <input type="number" id="plan-gastos" min="0" step="10" value="480">
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label for="plan-dias-mes">
+            Días laborables al mes
+            <button type="button" class="help-tip" data-tip="Número real de días al mes en los que vas a generar ingresos (p. ej. 21-22 días si trabajas de lunes a viernes, 25-26 si abres sábados)." aria-label="Ayuda días laborables">?</button>
+          </label>
+          <input type="number" id="plan-dias-mes" min="1" max="31" step="1" value="22">
+        </div>
+        <div class="field">
+          <label for="plan-ticket">
+            Precio medio por <span id="plan-unidad-lbl">servicio</span> (€ sin IVA)
+            <button type="button" class="help-tip" data-tip="Importe medio que cobras por cada venta, hora, sesión o jornada. Sirve para decirte exactamente cuántas ventas diarias necesitas." aria-label="Ayuda precio medio">?</button>
+          </label>
+          <input type="number" id="plan-ticket" min="1" step="1" value="95">
+        </div>
+      </div>
+
+      <div class="sand-inset">
+        <p class="inset-title">Condiciones fiscales 2027</p>
+        <div class="toggle-list">
+          <label class="toggle-chip">
+            <input type="checkbox" id="plan-tp" checked>
+            <span>Aplicar <strong>Tarifa Plana Año 1</strong> (~89,60 €/mes)</span>
+            <button type="button" class="help-tip" data-tip="Cuota reducida de 80 € + MEI durante los primeros 12 meses de alta. Abajo te mostramos también cómo cambia tu plan en el Año 2 sin tarifa plana." aria-label="Ayuda tarifa plana">?</button>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="plan-soc">
+            <span>Soy <strong>Autónomo Societario</strong> (mín. ~474 €/mes)</span>
+            <button type="button" class="help-tip" data-tip="Aplica si eres administrador de una SL o autónomo colaborador familiar. La base mínima en 2027 eleva la cuota mínima a ~474,10 €/mes." aria-label="Ayuda societario">?</button>
+          </label>
+        </div>
+
+        <div class="field" id="plan-pluri-wrap" hidden style="margin-top: 12px;">
+          <label for="plan-marginal">
+            Tipo marginal IRPF de tu nómina actual
+            <button type="button" class="help-tip" data-tip="En pluriactividad, el beneficio de autónomo se suma encima de tu salario por cuenta ajena, por lo que tributa directamente a tu tramo marginal de Renta." aria-label="Ayuda pluriactividad">?</button>
+          </label>
+          <select id="plan-marginal">
+            <option value="24">24% (Nómina anual ~13.000 € – 20.000 €)</option>
+            <option value="30" selected>30% (Nómina anual ~20.000 € – 35.000 €)</option>
+            <option value="37">37% (Nómina anual ~35.000 € – 60.000 €)</option>
+            <option value="45">45% (Nómina anual > 60.000 €)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-chamfer btn-wide">Actualizar mi Plan Diario</button>
+    </div>
+  </form>
+
+  <!-- PANEL DERECHO: METAS DIARIAS, EQUILIBRIO Y DESCARGAS -->
+  <aside class="emerald-board" aria-live="polite">
+    <div class="board-stack">
+      <div class="board-hero">
+        <span class="board-eyebrow">Meta diaria para cumplir tu sueldo objetivo (sin IVA)</span>
+        <p class="board-big mono" id="pl-target-day">0,00 €/día</p>
+        <p class="board-sub">
+          Equivale a <strong id="pl-target-units" class="mono">0</strong> <span id="pl-unit-text">servicios</span> al día ·
+          <strong id="pl-target-week" class="mono">0,00 €/semana</strong>
+        </p>
+      </div>
+
+      <!-- DOS NIVELES CLAVE: CUBRIR COSTES VS GANAR TU OBJETIVO -->
+      <div class="milestone-grid">
+        <div class="milestone-box ms-survive">
+          <div class="ms-head">
+            <span>Nivel 1 · Punto de Equilibrio (0 € pérdida)</span>
+            <button type="button" class="help-tip dark-tip no-print" data-tip="Es lo mínimo indispensable que debes facturar para pagar tus gastos fijos y la cuota de autónomos. Por debajo de esta cifra pierdes dinero." aria-label="Ayuda punto de equilibrio">?</button>
+          </div>
+          <strong class="mono" id="pl-be-day">0,00 €/día</strong>
+          <small id="pl-be-month">0,00 €/mes · 0 unidades/día</small>
+        </div>
+
+        <div class="milestone-box ms-profit">
+          <div class="ms-head">
+            <span>Nivel 2 · Facturación Rentable Mensual</span>
+          </div>
+          <strong class="mono lime-text" id="pl-target-month">0,00 €/mes</strong>
+          <small id="pl-target-tramo">Tramo RETA: — · Cuota: 0 €/mes</small>
+        </div>
+      </div>
+
+      <!-- BÓVEDA FISCAL DIARIA Y MENSUAL -->
+      <div class="vault-cut">
+        <div class="vault-top">
+          <span class="vault-label">Hucha Fiscal a apartar cada día</span>
+          <strong class="vault-amount mono" id="pl-vault-day">0,00 €/día</strong>
+        </div>
+        <p class="vault-detail">
+          Al final del mes tendrás <strong id="pl-vault-month" class="mono">0,00 €</strong> reservados (y <strong id="pl-vault-trim" class="mono">0,00 €</strong> al trimestre) para pagar a Hacienda sin estrés.
+        </p>
+      </div>
+
+      <!-- COMPARATIVA AÑO 1 VS AÑO 2 -->
+      <div class="ledger">
+        <div class="ledger-row">
+          <span>Días del mes solo para cubrir gastos + cuota</span>
+          <strong class="mono" id="pl-days-to-be">0 días</strong>
+        </div>
+        <div class="ledger-row muted">
+          <span>Meta diaria en Año 2 (sin Tarifa Plana)</span>
+          <strong class="mono" id="pl-y2-day">0,00 €/día</strong>
+        </div>
+        <div class="ledger-row muted">
+          <span>Cuota RETA estimada en Año 2</span>
+          <strong class="mono" id="pl-y2-cuota">0,00 €/mes</strong>
+        </div>
+        <div class="ledger-row highlight-lime">
+          <span>Beneficio neto limpio por día trabajado</span>
+          <strong class="mono" id="pl-net-day">0,00 €/día</strong>
+        </div>
+      </div>
+
+      <!-- BOTONES DE DESCARGA REAL (PDF + EXCEL/CSV) -->
+      <div class="download-bar no-print">
+        <button type="button" id="btn-download-csv" class="btn-download-lime">⬇ Descargar Plan en Excel (.CSV)</button>
+        <button type="button" id="btn-plan-pdf" class="btn-glass-dark">Imprimir / Guardar PDF (A4)</button>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<!-- TABLA DE SEGUIMIENTO SEMANAL (VISIBLE EN PANTALLA Y EN EL PDF IMPRESO) -->
+<section class="tramos-leaf" aria-labelledby="tracker-h2">
+  <h2 id="tracker-h2" style="font-size: 1.2rem; margin-bottom: 6px;">Hoja de ruta semanal y control de objetivos</h2>
+  <p style="font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 14px;">
+    Usa esta tabla como referencia para tus 4 semanas del mes. Al pulsar <strong>Descargar Plan en Excel (.CSV)</strong> obtendrás además una plantilla de control día a día lista para anotar tus ingresos reales.
+  </p>
+  <div class="table-scroll">
+    <table class="reta-table" id="plan-weekly-table">
+      <thead>
+        <tr>
+          <th>Semana</th>
+          <th>Mínimo supervivencia (sin IVA)</th>
+          <th>Objetivo rentable (sin IVA)</th>
+          <th>Apartar a Hucha Fiscal</th>
+          <th>Tu neto limpio estimado</th>
+        </tr>
+      </thead>
+      <tbody id="plan-weekly-tbody"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/app.js" defer></script>
+{% endblock %}
